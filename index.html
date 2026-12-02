@@ -75,9 +75,9 @@ iframe{width:100%;height:72vh;border:1px solid var(--ln);border-radius:10px;back
 </div></div>
 <script>
 const WA="201020365725" /* رقم واتساب بصيغة دولية بدون + */,$=i=>document.getElementById(i);
-let repoPath='';try{repoPath=localStorage.getItem('ghrepo')||''}catch(e){}
+let repoPath='';try{repoPath=localStorage.getItem('ghrepo_irtaqi')||''}catch(e){}
 if(!repoPath&&location.hostname.endsWith('.github.io')){const r=location.pathname.split('/')[1];repoPath=location.hostname.split('.')[0]+'/'+(r||location.hostname)}
-let books=[],imps=[],cur=null,tok='';try{tok=localStorage.getItem('gh')||''}catch(e){}
+let books=[],imps=[],cur=null,tok='';try{tok=localStorage.getItem('gh_irtaqi')||''}catch(e){}
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='class'?e.className=v:a.startsWith('on')?e[a]=v:e.setAttribute(a,v);k.flat().forEach(x=>e.append(x));return e};
 function go(p){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id===p));if(p!=='read')$('rf').removeAttribute('src');scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -92,7 +92,7 @@ function rb(){const q=$('q').value.trim().toLowerCase(),el=$('books');el.replace
  l.forEach(b=>{const d=h('div',{class:'card bk'},
   b.cover?h('img',{class:'cv',src:b.cover,alt:'',loading:'lazy'}):h('div',{class:'cv'},b.title.charAt(0)),
   h('div',{class:'g'},h('div',{class:'t'},b.title),h('div',{class:'mut'},'المؤلف: '+b.author)),
-                         h('button',{class:'btn s',onclick:()=>{$('rt').textContent=b.title;$('ra').textContent=b.author;$('rf').src=b.file;$('rd').href=b.file;go('read')}},'قراءة'));
+  h('button',{class:'btn s',onclick:()=>{$('rt').textContent=b.title;$('ra').textContent=b.author;$('rf').src=b.file;$('rd').href=b.file;go('read')}},'قراءة'));
   if(tok)d.append(h('button',{class:'btn o s',onclick:()=>delBook(b)},'حذف'));el.append(d)})}
 function ri(){const el=$('imps');el.replaceChildren();
  if(!imps.length){el.append(h('p',{class:'mut c'},'لا توجد صور بعد'));return}
@@ -114,7 +114,7 @@ const ext=f=>(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g
 
 function showAdmin(){$('adminBooks').hidden=$('adminImp').hidden=!tok;$('admBtn').textContent=tok?'خروج المشرف':'دخول المشرف';rb();ri()}
 $('admBtn').onclick=()=>{
- if(tok){tok='';try{localStorage.removeItem('gh')}catch(e){}showAdmin();return}
+ if(tok){tok='';try{localStorage.removeItem('gh_irtaqi')}catch(e){}showAdmin();return}
  $('mr').value=repoPath;$('mk').value='';$('mm').textContent='';$('mod').hidden=false;$('mk').focus()};
 $('mno').onclick=()=>$('mod').hidden=true;
 $('mok').onclick=async()=>{
@@ -128,7 +128,7 @@ $('mok').onclick=async()=>{
   if(!x.ok)throw new Error('خطأ '+x.status);
   const j=await x.json();
   if(!j.permissions||!j.permissions.push)throw new Error('التوكن ملوش صلاحية الكتابة. فعّل Contents: Read and write');
-  tok=k;repoPath=r;try{localStorage.setItem('gh',k);localStorage.setItem('ghrepo',r)}catch(e){}
+  tok=k;repoPath=r;try{localStorage.setItem('gh_irtaqi',k);localStorage.setItem('ghrepo_irtaqi',r)}catch(e){}
   $('mod').hidden=true;showAdmin()}
  catch(e){m.textContent=e.message==='Failed to fetch'?'مفيش اتصال بالإنترنت':e.message}
  b.disabled=false};
@@ -137,7 +137,7 @@ $('addBookBtn').onclick=async()=>{const t=$('bt').value.trim(),a=$('ba').value.t
  if(!t||!a||!f){s.textContent='أكمل اسم الكتاب والمؤلف وملف PDF';return}
  if(f.size>25e6){s.textContent='الملف أكبر من 25 ميجا';return}
  b.disabled=true;s.textContent='جاري الرفع...';
-                                  try{const id=Date.now(),file='books/'+id+'.pdf',cover=c?'covers/'+id+'.'+ext(c):'';
+ try{const id=Date.now(),file='books/'+id+'.pdf',cover=c?'covers/'+id+'.'+ext(c):'';
   await put(file,await b64(f));if(c)await put(cover,await b64(c));
   const l=await getJson('books.json');l.unshift({title:t,author:a,file,cover});await putJson('books.json',l);
   books=l;rb();s.textContent='تم ✓ (يظهر للجميع خلال دقيقة)';['bt','ba','bc','bf'].forEach(i=>$(i).value='')}
