@@ -77,7 +77,7 @@ iframe{width:100%;height:72vh;border:1px solid var(--ln);border-radius:10px;back
 const WA="201020365725" /* رقم واتساب بصيغة دولية بدون + */,$=i=>document.getElementById(i);
 let repoPath='';try{repoPath=localStorage.getItem('ghrepo_irtaqi')||''}catch(e){}
 if(!repoPath&&location.hostname.endsWith('.github.io')){const r=location.pathname.split('/')[1];repoPath=location.hostname.split('.')[0]+'/'+(r||location.hostname)}
-let books=[],imps=[],cur=null,tok='';try{tok=localStorage.getItem('gh_irtaqi')||''}catch(e){}
+let books=[],imps=[],cur=null,tok='';try{localStorage.removeItem('gh_irtaqi');localStorage.removeItem('gh')}catch(e){}
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='class'?e.className=v:a.startsWith('on')?e[a]=v:e.setAttribute(a,v);k.flat().forEach(x=>e.append(x));return e};
 function go(p){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id===p));if(p!=='read')$('rf').removeAttribute('src');scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -128,7 +128,7 @@ $('mok').onclick=async()=>{
   if(!x.ok)throw new Error('خطأ '+x.status);
   const j=await x.json();
   if(!j.permissions||!j.permissions.push)throw new Error('التوكن ملوش صلاحية الكتابة. فعّل Contents: Read and write');
-  tok=k;repoPath=r;try{localStorage.setItem('gh_irtaqi',k);localStorage.setItem('ghrepo_irtaqi',r)}catch(e){}
+  tok=k;repoPath=r;try{localStorage.setItem('ghrepo_irtaqi',r)}catch(e){}
   $('mod').hidden=true;showAdmin()}
  catch(e){m.textContent=e.message==='Failed to fetch'?'مفيش اتصال بالإنترنت':e.message}
  b.disabled=false};
